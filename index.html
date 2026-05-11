@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Market Control</title>
+
+  <link rel="stylesheet" href="./src/css/reset.css" />
+  <link rel="stylesheet" href="./src/css/variables.css" />
+  <link rel="stylesheet" href="./src/css/global.css" />
+  <link rel="stylesheet" href="./src/css/layout.css" />
+  <link rel="stylesheet" href="./src/css/components.css" />
+  <link rel="stylesheet" href="./src/css/responsive.css" />
+
+</head>
+
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="sidebar__brand">
+        <div class="brand-icon">M</div>
+        <div>
+          <h1>Market Control</h1>
+          <span>Controle de compras</span>
+        </div>
+      </div>
+
+      <nav class="sidebar__nav">
+        <button class="nav-button active" data-section="dashboard">Dashboard</button>
+        <button class="nav-button" data-section="products">Produtos</button>
+        <button class="nav-button" data-section="compare">Comparar preços</button>
+        <button class="nav-button" data-section="reports">Relatórios</button>
+        <button class="nav-button" data-section="settings">Configurações</button>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Gestão de mercado</p>
+          <h2>Seu histórico inteligente de compras</h2>
+        </div>
+
+        <button class="primary-button" id="openProductModalButton">
+          + Nova compra
+        </button>
+      </header>
+
+      <section class="page-section active" id="dashboard">
+        <div class="dashboard-grid">
+          <article class="metric-card">
+            <span>Gasto no mês</span>
+            <strong id="currentMonthTotal">R$ 0,00</strong>
+            <small id="monthComparison">Sem dados para comparar</small>
+          </article>
+
+          <article class="metric-card">
+            <span>Compras registradas</span>
+            <strong id="totalProducts">0</strong>
+            <small>Total de itens cadastrados</small>
+          </article>
+
+          <article class="metric-card">
+            <span>Mercado mais usado</span>
+            <strong id="topMarket">-</strong>
+            <small>Com base no histórico</small>
+          </article>
+
+          <article class="metric-card">
+            <span>Maior categoria</span>
+            <strong id="topCategory">-</strong>
+            <small>Categoria com maior gasto</small>
+          </article>
+        </div>
+
+        <div class="content-grid">
+          <article class="panel">
+            <div class="panel-header">
+              <h3>Gastos por categoria</h3>
+              <span>Resumo mensal</span>
+            </div>
+            <div class="chart-wrapper">
+                <canvas id="categoryChart"></canvas>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header">
+              <h3>Insights</h3>
+              <span>Análise automática</span>
+            </div>
+
+            <ul class="insights-list" id="insightsList">
+              <li>Cadastre sua primeira compra para gerar insights.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="page-section" id="products">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Histórico</p>
+            <h2>Produtos comprados</h2>
+          </div>
+
+          <input
+            type="search"
+            id="productSearchInput"
+            class="search-input"
+            placeholder="Buscar por produto, mercado ou categoria..."
+          />
+        </div>
+
+        <div class="table-wrapper">
+          <table class="products-table">
+            <thead>
+              <tr>
+                <th>Produto</th>
+                <th>Categoria</th>
+                <th>Mercado</th>
+                <th>Preço</th>
+                <th>Qtd.</th>
+                <th>Data</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+
+            <tbody id="productsTableBody">
+              <tr>
+                <td colspan="7" class="empty-state">
+                  Nenhuma compra cadastrada ainda.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="page-section" id="compare">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Consulta rápida</p>
+            <h2>Comparar preço no mercado</h2>
+          </div>
+        </div>
+
+        <div class="compare-box">
+          <input
+            type="text"
+            id="compareProductInput"
+            class="search-input"
+            placeholder="Digite um produto, exemplo: arroz"
+          />
+
+        <input
+            type="number"
+            id="currentPriceInput"
+            class="search-input"
+            placeholder="Preço atual por unidade, kg ou litro"
+            step="0.01"
+        />
+
+          <button class="primary-button" id="comparePriceButton">
+            Comparar agora
+          </button>
+        </div>
+
+        <div id="compareResult" class="compare-result">
+          Busque um produto para saber se o preço atual está bom.
+        </div>
+      </section>
+
+      <section class="page-section" id="reports">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Relatórios</p>
+            <h2>Análises futuras</h2>
+          </div>
+        </div>
+
+        <article class="panel">
+          <p>
+            Aqui entrarão gráficos mais completos de evolução mensal, mercado mais barato,
+            categorias com maior aumento e histórico de preços.
+          </p>
+        </article>
+      </section>
+
+      <section class="page-section" id="settings">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Backup</p>
+            <h2>Configurações dos dados</h2>
+          </div>
+        </div>
+
+        <div class="settings-actions">
+          <button class="secondary-button" id="exportDataButton">
+            Exportar JSON
+          </button>
+
+          <label class="secondary-button file-button">
+            Importar JSON
+            <input type="file" id="importDataInput" accept="application/json" hidden />
+          </label>
+
+          <button class="danger-button" id="clearDataButton">
+            Limpar todos os dados
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal" id="productModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">Nova compra</p>
+          <h2 id="modalTitle">Cadastrar produto</h2>
+        </div>
+
+        <button class="icon-button" id="closeProductModalButton">×</button>
+      </div>
+
+      <form id="productForm" class="product-form">
+        <input type="hidden" id="productId" />
+
+        <div class="form-group">
+          <label for="productName">Produto</label>
+          <input type="text" id="productName" required placeholder="Ex: Arroz" />
+        </div>
+
+        <div class="form-group">
+          <label for="productCategory">Categoria</label>
+          <select id="productCategory" required></select>
+        </div>
+
+        <div class="form-group">
+          <label for="productSubcategory">Subcategoria</label>
+          <select id="productSubcategory" required></select>
+        </div>
+
+        <div class="form-group">
+          <label for="productMarket">Mercado</label>
+          <input type="text" id="productMarket" required placeholder="Ex: Atacadão" />
+        </div>
+
+        <div class="form-group">
+          <label for="productBrand">Marca</label>
+          <input type="text" id="productBrand" placeholder="Ex: Tio João" />
+        </div>
+
+        <div class="form-group">
+          <label for="productPrice">Preço total</label>
+          <input type="number" id="productPrice" required step="0.01" placeholder="Ex: 28.90" />
+        </div>
+
+        <div class="form-group">
+          <label for="productQuantity">Quantidade</label>
+          <input type="number" id="productQuantity" required step="0.01" placeholder="Ex: 1" />
+        </div>
+
+        <div class="form-group">
+          <label for="productUnit">Unidade</label>
+          <select id="productUnit" required>
+            <option value="unidade">Unidade</option>
+            <option value="kg">Kg</option>
+            <option value="g">Gramas</option>
+            <option value="litro">Litro</option>
+            <option value="ml">ML</option>
+            <option value="pacote">Pacote</option>
+            <option value="caixa">Caixa</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="productDate">Data</label>
+          <input type="date" id="productDate" required />
+        </div>
+
+        <div class="form-group">
+          <label for="productPayment">Pagamento</label>
+          <select id="productPayment">
+            <option value="">Não informado</option>
+            <option value="Crédito">Crédito</option>
+            <option value="Débito">Débito</option>
+            <option value="Pix">Pix</option>
+            <option value="Dinheiro">Dinheiro</option>
+            <option value="Vale alimentação">Vale alimentação</option>
+          </select>
+        </div>
+
+        <div class="form-group form-group--full">
+          <label for="productNotes">Observações</label>
+          <textarea id="productNotes" placeholder="Ex: estava em promoção, embalagem maior etc."></textarea>
+        </div>
+
+        <label class="checkbox-group form-group--full">
+          <input type="checkbox" id="productPromotion" />
+          <span>Produto em promoção</span>
+        </label>
+
+        <div class="form-actions">
+          <button type="button" class="secondary-button" id="cancelProductButton">
+            Cancelar
+          </button>
+
+          <button type="submit" class="primary-button">
+            Salvar compra
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script type="module" src="./src/js/app.js"></script>
+</body>
+</html>

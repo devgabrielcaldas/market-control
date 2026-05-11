@@ -1,0 +1,9 @@
+.vscode/
+.DS_Store
+Thumbs.db
+
+*.log
+
+market-control-backup.json
+backup.json
+*.backup.json

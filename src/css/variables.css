@@ -1,0 +1,30 @@
+:root {
+  --color-bg: #050505;
+  --color-surface: #121212;
+  --color-surface-light: #181818;
+  --color-card: #1f1f1f;
+  --color-card-hover: #282828;
+
+  --color-primary: #1db954;
+  --color-primary-hover: #1ed760;
+
+  --color-text: #ffffff;
+  --color-text-muted: #b3b3b3;
+  --color-border: rgba(255, 255, 255, 0.08);
+
+  --color-danger: #ff4d4f;
+  --color-warning: #f5c542;
+  --color-success: #1db954;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-full: 999px;
+
+  --shadow-card: 0 18px 40px rgba(0, 0, 0, 0.35);
+
+  --transition-fast: 0.2s ease;
+  --transition-default: 0.3s ease;
+
+  --sidebar-width: 280px;
+}
